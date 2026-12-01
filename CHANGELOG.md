@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Releases 0.5.4 and earlier are in [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## 0.6.2.1 - 2026-12-01
+
+[![Donate](https://img.shields.io/badge/Donate-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/3dg1luk43) [![Docs](https://img.shields.io/badge/Docs-Wiki-0969DA?logo=github)](https://github.com/3dg1luk43/ha_washdata/wiki) [![Matrix](https://img.shields.io/badge/Chat-Matrix-0DBD8B?logo=matrix&logoColor=white)](https://matrix.to/#/#washdata:matrix.org) [![Translate](https://img.shields.io/badge/Translate-GitLocalize-5A67D8)](https://gitlocalize.com/repo/10819) [![WashData Store](https://img.shields.io/badge/Programs-WashData%20Store-F28C28)](https://3dg1luk43.github.io/washdata-store/)
+
+Fork build on top of upstream `0.6.2`. All three fork themes of `0.6.0.1` carried over; `0.6.1` and `0.6.2` cover none of them.
+
+Pretest for: not yet reported upstream (related: [#288](https://github.com/3dg1luk43/ha_washdata/issues/288), [#486](https://github.com/3dg1luk43/ha_washdata/issues/486))
+
+### Carried over
+
+- **Curve pre-roll anchor level** (`curve_preroll_threshold_w`, since `0.5.8.1`).
+- **Quiet evidence lets a short programme's anti-crease tail finalize** (`quiet_ceiling_w` on the #288 prefix term and the #486 gate ranking, `0.5.8.2`). Ported to the trace preparation that `0.6.1` moved into `_prepare_match_trace`: the trailing quiet is still timed on the raw readings, before resampling.
+- **Quiet evidence rules out the leading live candidate** (`_quiet_refutes`, `0.5.8.3`), also on the #486 gate ranking.
+
+### Replay
+
+All stored runs of six appliances (269 runs, stores of 2026-12-01) through the earlier fork `0.6.0.1`, upstream `0.6.2` and this build, with live options and the `0.6.1`/`0.6.2` upgrade steps replayed (entry steps 3.13 -> 3.15, the #531 dishwasher rebuild):
+
+- Washer with anti-wrinkle on (59 runs): plain `0.6.2` force-stops 4 runs and closes 27 by Smart Termination; this build: no forced stop, Smart Termination 35 - identical to `0.6.0.1` in all 59 runs.
+- Dryer and dishwasher with a pre-roll anchor: ends as under `0.6.0.1` (plain `0.6.2` ends them 1-5 min earlier).
+- The other appliances: identical to plain `0.6.2`.
+
 ## 0.6.2 - 2026-11-27
 
 [![Donate](https://img.shields.io/badge/Donate-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/3dg1luk43) [![Docs](https://img.shields.io/badge/Docs-Wiki-0969DA?logo=github)](https://github.com/3dg1luk43/ha_washdata/wiki) [![Matrix](https://img.shields.io/badge/Chat-Matrix-0DBD8B?logo=matrix&logoColor=white)](https://matrix.to/#/#washdata:matrix.org) [![Translate](https://img.shields.io/badge/Translate-GitLocalize-5A67D8)](https://gitlocalize.com/repo/10819) [![WashData Store](https://img.shields.io/badge/Programs-WashData%20Store-F28C28)](https://3dg1luk43.github.io/washdata-store/)
