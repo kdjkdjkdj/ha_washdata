@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Releases 0.5.4 and earlier are in [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## 0.6.3.2 - 2026-12-21
+
+[![Donate](https://img.shields.io/badge/Donate-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/3dg1luk43) [![Docs](https://img.shields.io/badge/Docs-Wiki-0969DA?logo=github)](https://github.com/3dg1luk43/ha_washdata/wiki) [![Matrix](https://img.shields.io/badge/Chat-Matrix-0DBD8B?logo=matrix&logoColor=white)](https://matrix.to/#/#washdata:matrix.org) [![Translate](https://img.shields.io/badge/Translate-GitLocalize-5A67D8)](https://gitlocalize.com/repo/10819) [![WashData Store](https://img.shields.io/badge/Programs-WashData%20Store-F28C28)](https://3dg1luk43.github.io/washdata-store/)
+
+Fork build on top of upstream `0.6.3`, reduced to the single change requested in [#575](https://github.com/3dg1luk43/ha_washdata/issues/575).
+
+Pretest for: [#575](https://github.com/3dg1luk43/ha_washdata/issues/575) (follow-up to [#430](https://github.com/3dg1luk43/ha_washdata/issues/430))
+
+### Carried over
+
+- **Curve pre-roll anchor level** (`curve_preroll_threshold_w`, since `0.5.8.1`). `0.6.3` still anchors the pre-roll on `start_threshold_w` (`_preroll_for_commit`), so a start threshold set high to keep flicker and pump blips from opening a cycle still cuts off a run-up that sits below it.
+
+### Dropped
+
+- **Quiet evidence** (`0.5.8.2`, `0.5.8.3` and its #486 gate-ranking port). Upstream `0.6.3` no longer reads the affected washer's short runs as the long programme (replay: 4 long-programme reads, the same as the fork, against 20 under plain `0.6.0`), so it is not reported and no longer carried. This build behaves like plain `0.6.3` everywhere except the pre-roll anchor.
+
 ## 0.6.3 - 2026-12-15
 
 [![Donate](https://img.shields.io/badge/Donate-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/3dg1luk43) [![Docs](https://img.shields.io/badge/Docs-Wiki-0969DA?logo=github)](https://github.com/3dg1luk43/ha_washdata/wiki) [![Matrix](https://img.shields.io/badge/Chat-Matrix-0DBD8B?logo=matrix&logoColor=white)](https://matrix.to/#/#washdata:matrix.org) [![Translate](https://img.shields.io/badge/Translate-GitLocalize-5A67D8)](https://gitlocalize.com/repo/10819) [![WashData Store](https://img.shields.io/badge/Programs-WashData%20Store-F28C28)](https://3dg1luk43.github.io/washdata-store/)
